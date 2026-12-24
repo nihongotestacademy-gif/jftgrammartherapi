@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManabiOrbit (まなびオービット) — JFT Basic Grammar</title>
+  <link id="favicon-link" rel="icon" type="image/png" href="1000008710.png" />
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111b33;
+      --bg-card: #15223e;
+      --bg-subtle: #1c2d52;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #293b63;
+      --accent-gold: #eab308;
+      --accent-gold-soft: rgba(234, 179, 8, 0.14);
+      --accent-sakura: #fb7185;
+      --accent-sakura-soft: rgba(251, 113, 133, 0.15);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.15);
+      --accent-indigo: #6366f1;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html.light {
+      --bg-primary: #faf7f2;
+      --bg-secondary: #f2ece2;
+      --bg-card: #ffffff;
+      --bg-subtle: #f5f0e6;
+      --text-primary: #1b2a4a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2d9c8;
+      --accent-gold: #b45309;
+      --accent-gold-soft: rgba(180, 83, 9, 0.1);
+      --accent-sakura: #c84b31;
+      --accent-sakura-soft: rgba(200, 75, 49, 0.12);
+      --accent-emerald: #15803d;
+      --accent-emerald-soft: rgba(21, 128, 61, 0.12);
+      --accent-indigo: #1b2a4a;
+      --shadow: 0 10px 25px rgba(27, 42, 74, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .jp {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Meiryo", serif;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-secondary) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-wrap {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+      background: #132244;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-primary);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-gold);
+      color: #0b1120;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      background: linear-gradient(135deg, #132244 0%, #0d172c 60%, #241936 100%);
+      color: #f8fafc;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-emblem {
+      width: 84px;
+      height: 84px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2.5px solid rgba(253, 224, 71, 0.85);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      background: #0d172c;
+      flex-shrink: 0;
+    }
+
+    .hero-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde047;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      border: none;
+      background: #eab308;
+      color: #0b1120;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .goal-box {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-emerald));
+      transition: width 0.35s ease;
+    }
+
+    /* Controls */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-gold);
+      color: #0b1120;
+      border-color: var(--accent-gold);
+    }
+
+    .cat-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 12px;
+      padding-bottom: 4px;
+    }
+
+    /* Grammar Grid */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .g-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .g-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow);
+    }
+
+    .g-card.mastered {
+      border-color: color-mix(in srgb, var(--accent-emerald) 55%, transparent);
+    }
+
+    .g-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .g-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .g-pattern {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 8px 0 2px;
+      color: var(--text-primary);
+    }
+
+    .g-meaning {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-sakura);
+    }
+
+    .g-struct {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .g-example {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 8px 0 2px;
+    }
+
+    .g-reading {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+    }
+
+    .g-trans {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .g-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .blur-hide {
+      filter: blur(5px);
+      user-select: none;
+    }
+
+    /* Verb Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    /* Flashcards */
+    .fc-box {
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+
+    .fc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 26px;
+      padding: 32px 24px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      margin: 14px 0;
+    }
+
+    .fc-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      max-width: 760px;
+      margin: 0 auto 40px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .opt-btn.wrong {
+      background: var(--accent-sakura-soft);
+      border-color: var(--accent-sakura);
+      color: var(--accent-sakura);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    footer.site-footer {
+      margin: 24px 0 36px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1.5px solid var(--accent-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--accent-gold);
+      color: #0b1120;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 80;
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img class="brand-logo-img js-logo-img" src="1000008710.png" alt="ManabiOrbit Logo" />
+        </div>
+        <div>
+          <p class="brand-title">ManabiOrbit</p>
+          <p class="brand-sub jp">まなびオービット • Learn • Practice • Achieve</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="tab-btn active" data-tab="study">গ্রামার লাইব্রেরি</button>
+        <button class="tab-btn" data-tab="verbs">ভার্ব ফর্ম টেবিল</button>
+        <button class="tab-btn" data-tab="flashcards">ফ্ল্যাশকার্ড</button>
+        <button class="tab-btn" data-tab="quiz">কুইজ</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="progress-pill">
+          <svg width="26" height="26" viewBox="0 0 36 36" style="transform: rotate(-90deg)">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="3.5"/>
+            <circle id="ring-circle" cx="18" cy="18" r="14" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="87.96"/>
+          </svg>
+          <span id="ring-text">0/50</span>
+        </div>
+        <button id="theme-btn" class="icon-btn" type="button" title="Light / Dark Theme">☀️ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-banner">
+        <div class="hero-top-row">
+          <div>
+            <span class="hero-badge">ManabiOrbit • まなびオービット • ৫০টি গ্রামার</span>
+            <h1>সহজ বাংলা ব্যাখ্যায় <span style="color:#fde047">ManabiOrbit</span> JFT Grammar</h1>
+          </div>
+          <div class="hero-emblem" title="ManabiOrbit — まなびオービット">
+            <img class="js-logo-img" src="1000008710.png" alt="ManabiOrbit Emblem" />
+          </div>
+        </div>
+        <p>Dictionary, ます, て, た, ない এবং Plain Form-এর গঠন, সঠিক উদাহরণ, উচ্চারণ, ফ্ল্যাশকার্ড ও কুইজ—সবকিছু এক জায়গায়।</p>
+        <div class="hero-actions">
+          <button id="resume-btn" class="btn-gold" type="button">পড়া চালিয়ে যান →</button>
+          <button id="go-quiz-btn" class="btn-outline-light" type="button">কুইজ শুরু করুন</button>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="stats-3">
+          <div class="stat-box">
+            <div class="stat-val">৫০টি</div>
+            <div class="stat-label">প্যাটার্ন</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">৬টি</div>
+            <div class="stat-label">ফর্ম টেবিল</div>
+          </div>
+          <div class="stat-box">
+            <div id="mastered-count" class="stat-val">০টি</div>
+            <div class="stat-label">আয়ত্ত</div>
+          </div>
+        </div>
+        <div class="goal-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong id="goal-label">আজকের লক্ষ্য: ০ / ১০টি</strong>
+            <span id="best-quiz-label" style="font-size:0.78rem;color:var(--accent-gold);font-weight:700;">সেরা কুইজ: —</span>
+          </div>
+          <div class="bar-track">
+            <div id="goal-bar" class="bar-fill"></div>
+          </div>
+          <span style="font-size:0.78rem;color:var(--text-muted);">কার্ডে ক্লিক করে ফোকাস মোড ও অডিও উচ্চারণ দেখুন</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: STUDY -->
+    <section id="tab-study">
+      <div class="panel">
+        <div class="controls-row">
+          <input id="search-input" class="search-input" type="text" placeholder="জাপানি প্যাটার্ন, গঠন, উচ্চারণ বা বাংলা অর্থ খুঁজুন..." />
+          <div class="filter-group">
+            <button class="chip mastery-chip active" data-mastery="all">সব</button>
+            <button class="chip mastery-chip" data-mastery="mastered">আয়ত্ত</button>
+            <button class="chip mastery-chip" data-mastery="unstudied">বাকি</button>
+            <label class="chip" style="display:inline-flex;align-items:center;gap:5px;">
+              <input id="toggle-reading" type="checkbox" checked /> উচ্চারণ
+            </label>
+            <label class="chip" style="display:inline-flex;align-items:center;gap:5px;">
+              <input id="toggle-meaning" type="checkbox" checked /> অর্থ
+            </label>
+            <button id="reset-btn" class="chip" style="color:var(--accent-sakura);">রিসেট</button>
+          </div>
+        </div>
+        <div id="category-chips" class="cat-row"></div>
+      </div>
+
+      <div id="grammar-grid" class="grammar-grid"></div>
+    </section>
+
+    <!-- TAB 2: VERBS -->
+    <section id="tab-verbs" class="hidden">
+      <div id="verb-tables-container"></div>
+    </section>
+
+    <!-- TAB 3: FLASHCARDS -->
+    <section id="tab-flashcards" class="hidden">
+      <div class="fc-box">
+        <div class="controls-row" style="margin-bottom:10px;">
+          <select id="fc-cat-select" class="search-input" style="min-width:180px;flex:0;"></select>
+          <button id="fc-shuffle-btn" class="icon-btn" type="button">🔀 এলোমেলো</button>
+        </div>
+
+        <div id="fc-card" class="fc-card" role="button" tabindex="0">
+          <div style="width:100%;display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);">
+            <span id="fc-counter">1 / 50</span>
+            <span id="fc-side-label" style="color:var(--accent-gold);font-weight:700;">সামনে (Front)</span>
+          </div>
+          <div id="fc-body" style="width:100%;"></div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">ক্লিক করুন বা Space চাপুন</div>
+        </div>
+
+        <div class="fc-controls">
+          <button id="fc-prev" class="icon-btn" type="button">← আগেরটি</button>
+          <div style="display:flex;gap:8px;">
+            <button id="fc-review" class="icon-btn" type="button" style="border-color:var(--accent-sakura);color:var(--accent-sakura);">আবার পড়ব</button>
+            <button id="fc-know" class="btn-gold" type="button">✓ জানি</button>
+          </div>
+          <button id="fc-next" class="icon-btn" type="button">পরেরটি →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="quiz-box panel">
+        <div class="controls-row" style="margin-bottom:14px;">
+          <h2 style="margin:0;font-size:1.15rem;">JFT গ্রামার কুইজ</h2>
+          <div style="display:flex;gap:8px;">
+            <select id="quiz-mode" class="icon-btn">
+              <option value="meaning">অর্থ থেকে প্যাটার্ন</option>
+              <option value="pattern">প্যাটার্ন থেকে অর্থ</option>
+              <option value="structure">গঠন চিনুন</option>
+            </select>
+            <button id="quiz-restart" class="btn-gold" type="button">নতুন কুইজ</button>
+          </div>
+        </div>
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <img class="footer-logo js-logo-img" src="1000008710.png" alt="ManabiOrbit Footer Logo" />
+        <div>
+          <div style="font-weight:800;">ManabiOrbit <span class="jp" style="color:var(--accent-gold);">まなびオービット</span></div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">Learn • Practice • Achieve — JFT Basic Grammar Companion</div>
+        </div>
+      </div>
+      <div style="font-size:0.8rem;color:var(--text-muted);">
+        ৫০টি গ্রামার প্যাটার্ন • ৬টি ভার্ব ফর্ম টেবিল • LocalStorage প্রোগ্রেস সেভ
+      </div>
+    </footer>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span id="m-badge" class="g-num">#1</span>
+        <button id="m-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <h2 id="m-pattern" class="jp" style="font-size:2rem;margin:10px 0 4px;"></h2>
+      <div id="m-meaning" style="font-size:1.05rem;font-weight:700;color:var(--accent-sakura);margin-bottom:12px;"></div>
+      <div class="g-struct" style="margin-bottom:12px;">
+        <strong>গঠন:</strong> <span id="m-struct"></span>
+      </div>
+      <div class="panel" style="margin-bottom:16px;">
+        <p id="m-example" class="jp" style="font-size:1.2rem;font-weight:700;margin:0 0 4px;"></p>
+        <p id="m-reading" style="font-size:0.88rem;color:var(--accent-gold);margin:0 0 4px;"></p>
+        <p id="m-trans" style="font-size:0.95rem;margin:0;"></p>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;">
+          <button id="m-speak" class="icon-btn" type="button">🔊 শুনুন</button>
+          <button id="m-copy" class="icon-btn" type="button">কপি</button>
+          <button id="m-prev" class="icon-btn" type="button">←</button>
+          <button id="m-next" class="icon-btn" type="button">→</button>
+        </div>
+        <button id="m-master" class="btn-gold" type="button">✓ আয়ত্ত</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const GRAMMAR_DATA = [
+        { id: 1, category: "Dictionary Form", pattern: "〜ことができます", meaning: "করতে পারি", structure: "Verb Dictionary Form + ことができます", example: "にほんごをはなすことができます。", reading: "নিহোঙ্গো ও হানাসু কোতো গা দেকিমাসু।", translation: "আমি জাপানি ভাষায় কথা বলতে পারি।" },
+        { id: 2, category: "Dictionary Form", pattern: "〜つもりです", meaning: "করার পরিকল্পনা আছে", structure: "Verb Dictionary Form / ない Form + つもりです", example: "らいねん、にほんへいくつもりです。", reading: "রাইনে নি নিহোন এ ইকু ৎসুমোরি দেশু।", translation: "আগামী বছর জাপানে যাওয়ার পরিকল্পনা আছে।" },
+        { id: 3, category: "Dictionary Form", pattern: "〜まえに", meaning: "করার আগে", structure: "Verb Dictionary Form / Noun + の + まえに", example: "ねるまえに、はをみがきます。", reading: "নেরু মায়ে নি, হা ও মিগাকিমাসু।", translation: "ঘুমানোর আগে দাঁত মাজি।" },
+        { id: 4, category: "Dictionary Form", pattern: "〜とき", meaning: "যখন / করার সময়", structure: "Plain Form + とき (な-Adj + な / Noun + の)", example: "にほんへいくとき、かばんをかいました。", reading: "নিহোন এ ইকু তোকি, কাবান ও কাইমাশিতা।", translation: "জাপানে যাওয়ার সময় ব্যাগ কিনেছিলাম।" },
+        { id: 5, category: "Dictionary Form", pattern: "〜ことにします", meaning: "করার সিদ্ধান্ত নেওয়া", structure: "Verb Dictionary Form + ことにします", example: "まいにち、かんじをべんきょうすることにします。", reading: "মাইনিচি, কানজি ও বেনকিয়ো সুরু কোতো নি শিমাসু।", translation: "প্রতিদিন কানজি পড়ার সিদ্ধান্ত নিলাম।" },
+        { id: 6, category: "ます Form", pattern: "〜ます", meaning: "বর্তমান বা ভবিষ্যতের কাজ", structure: "Verb ます Form", example: "わたしは まいにちにほんごをべんきょうします。", reading: "ওয়াতাশি ওয়া মাইনিচি নিহোঙ্গো ও বেনকিয়ো শিমাসু।", translation: "আমি প্রতিদিন জাপানি ভাষা পড়ি।" },
+        { id: 7, category: "ます Form", pattern: "〜ません", meaning: "না-বোধক বাক্য", structure: "Verb ます Form → ません", example: "わたしはにくをたべません。", reading: "ওয়াতাশি ওয়া নিকু ও তাবেমাসেন।", translation: "আমি মাংস খাই না।" },
+        { id: 8, category: "ます Form", pattern: "〜ました", meaning: "অতীতে কাজ হয়েছে", structure: "Verb ます Form → ました", example: "きのう、にほんごをべんきょうしました。", reading: "কিনোও, নিহোঙ্গো ও বেনকিয়ো শিমাশিতা।", translation: "গতকাল জাপানি ভাষা পড়েছিলাম।" },
+        { id: 9, category: "ます Form", pattern: "〜ませんでした", meaning: "অতীতে কাজ হয়নি", structure: "Verb ます Form → ませんでした", example: "きのう、べんきょうしませんでした。", reading: "কিনোও, বেনকিয়ো শিমাসেন দেশিতা।", translation: "গতকাল পড়াশোনা করিনি।" },
+        { id: 10, category: "ます Form", pattern: "〜ましょう", meaning: "প্রস্তাব দেওয়া (চলুন করি)", structure: "Verb ます Form → ましょう", example: "いっしょににほんごをべんきょうしましょう。", reading: "ইশশোনি নিহোঙ্গো ও বেনকিয়ো শিমাশোও।", translation: "চলুন একসঙ্গে জাপানি ভাষা পড়ি।" },
+        { id: 11, category: "て / Desire Form", pattern: "〜たいです", meaning: "করতে চাই", structure: "Verb ます Form (ます বাদ) + たいです", example: "にほんへいきたいです。", reading: "নিহোন এ ইকিতাই দেশু।", translation: "আমি জাপানে যেতে চাই।" },
+        { id: 12, category: "Dictionary Form", pattern: "〜つもりです (পুনরাবৃত্তি)", meaning: "পরিকল্পনা আছে", structure: "Verb Dictionary / ない Form + つもりです", example: "らいねんにほんへいくつもりです。", reading: "রাইনে নিহোন এ ইকু ৎসুমোরি দেশু।", translation: "আগামী বছর জাপানে যাওয়ার পরিকল্পনা আছে।" },
+        { id: 13, category: "Dictionary Form", pattern: "〜ことができます (পুনরাবৃত্তি)", meaning: "করতে পারি", structure: "Verb Dictionary Form + ことができます", example: "にほんごをはなすことができます。", reading: "নিহোঙ্গো ও হানাসু কোতো গা দেকিমাসু।", translation: "আমি জাপানি ভাষায় কথা বলতে পারি।" },
+        { id: 14, category: "て Form", pattern: "〜てください", meaning: "দয়া করে করুন", structure: "Verb て Form + ください", example: "ここになまえをかいてください。", reading: "কোকো নি নামায়ে ও কাইতে কুদাসাই।", translation: "দয়া করে এখানে নাম লিখুন।" },
+        { id: 15, category: "て Form", pattern: "〜てもいいです", meaning: "করতে পারি / অনুমতি আছে", structure: "Verb て Form + もいいです", example: "ここにすわってもいいですか。", reading: "কোকো নি সুওয়াত্তে মো ঈ দেশু কা।", translation: "আমি কি এখানে বসতে পারি?" },
+        { id: 16, category: "て Form", pattern: "〜てはいけません", meaning: "করা যাবে না", structure: "Verb て Form + はいけません", example: "ここでたばこをすってはいけません。", reading: "কোকো দে তাবাকো ও সুত্তে ওয়া ইকেমাসেন।", translation: "এখানে ধূমপান করা যাবে না।" },
+        { id: 17, category: "て Form", pattern: "〜ています", meaning: "করছি / করে থাকি", structure: "Verb て Form + います", example: "いま、べんきょうしています。", reading: "ইমা, বেনকিয়ো শিতে ইমাসু।", translation: "এখন পড়াশোনা করছি।" },
+        { id: 18, category: "て Form", pattern: "〜てから", meaning: "করার পরে", structure: "Verb て Form + から", example: "ごはんをたべてから、べんきょうします。", reading: "গোহান ও তাবেতে কারা, বেনকিয়ো শিমাসু।", translation: "খাবার খাওয়ার পরে পড়াশোনা করি।" },
+        { id: 19, category: "ない Form", pattern: "〜ないでください", meaning: "দয়া করে করবেন না", structure: "Verb ない Form + でください", example: "ここでしゃしんをとらないでください。", reading: "কোকো দে শাশিন ও তোরানাইদে কুদাসাই।", translation: "দয়া করে এখানে ছবি তুলবেন না।" },
+        { id: 20, category: "ない Form", pattern: "〜なければなりません", meaning: "করতেই হবে", structure: "Verb ない Form (い বাদ) + ければなりません", example: "べんきょうしなければなりません。", reading: "বেনকিয়ো শিনাকেরেবা নারিমাসেন।", translation: "পড়াশোনা করতেই হবে।" },
+        { id: 21, category: "ない Form", pattern: "〜なくてもいいです", meaning: "না করলেও চলবে", structure: "Verb ない Form (い বাদ) + くてもいいです", example: "あしたはこなくてもいいです。", reading: "আশিতা ওয়া কোনাকুতে মো ঈ দেশু।", translation: "আগামীকাল না এলেও চলবে।" },
+        { id: 22, category: "た Form", pattern: "〜たことがあります", meaning: "আগে কখনো করেছি", structure: "Verb た Form + ことがあります", example: "にほんへいったことがあります。", reading: "নিহোন এ ইত্তা কোতো গা আরিমাসু।", translation: "আমি আগে জাপানে গিয়েছি।" },
+        { id: 23, category: "た Form", pattern: "〜たり〜たりします", meaning: "বিভিন্ন কাজ করা", structure: "Verb た Form + り、Verb た Form + りします", example: "やすみのひは、えいがをみたり、おんがくをきいたりします。", reading: "ইয়াসুমিনো হি ওয়া, এইগা ও মিতারি, ওঙ্গাকু ও কিতারি শিমাসু।", translation: "ছুটির দিনে সিনেমা দেখি, গান শুনি ইত্যাদি।" },
+        { id: 24, category: "た Form", pattern: "〜たあとで", meaning: "করার পরে", structure: "Verb た Form / Noun + の + あとで", example: "しごとがおわったあとで、うちへかえります。", reading: "শিগোতো গা ওয়াত্তা আতো দে, উচি এ কায়েরিমাসু।", translation: "কাজ শেষ হওয়ার পরে বাড়ি ফিরব।" },
+        { id: 25, category: "た Form", pattern: "〜たら", meaning: "যদি / করার পরে", structure: "Verb た Form + ら", example: "うちにかえったら、でんわします。", reading: "উচি নি কায়েত্তারা, দেনওয়া শিমাসু।", translation: "বাড়ি ফিরে ফোন করব।" },
+        { id: 26, category: "た Form", pattern: "〜たほうがいいです", meaning: "করা ভালো", structure: "Verb た Form / ない Form + ほうがいいです", example: "はやくねたほうがいいです。", reading: "হায়াকু নেতা হোও গা ঈ দেশু।", translation: "তাড়াতাড়ি ঘুমানো ভালো।" },
+        { id: 27, category: "Dictionary Form", pattern: "〜まえに (বিস্তৃত)", meaning: "আগে", structure: "Verb Dictionary Form / Noun + の + まえに", example: "ねるまえに、はをみがきます。", reading: "নেরু মায়ে নি, হা ও মিগাকিমাসু।", translation: "ঘুমানোর আগে দাঁত মাজি।" },
+        { id: 28, category: "Plain Form", pattern: "〜とき (বিস্তৃত)", meaning: "যখন", structure: "Plain Form + とき (な-Adj + な / Noun + の)", example: "ひまなとき、にほんごをべんきょうします。", reading: "হিমানা তোকি, নিহোঙ্গো ও বেনকিয়ো শিমাসু।", translation: "অবসর সময়ে জাপানি পড়ি।" },
+        { id: 29, category: "Plain Form", pattern: "〜と思います", meaning: "মনে করি", structure: "Plain Form + と思います (な-Adj/Noun + だと)", example: "あしたあめがふるとおもいます。", reading: "আশিতা আমে গা ফুরু তো ওমোইমাসু।", translation: "মনে করি আগামীকাল বৃষ্টি হবে।" },
+        { id: 30, category: "Plain Form", pattern: "〜でしょう", meaning: "সম্ভবত", structure: "Plain Form + でしょう", example: "あしたは あついでしょう。", reading: "আশিতা ওয়া আৎসুই দেশোও।", translation: "আগামীকাল সম্ভবত গরম হবে।" },
+        { id: 31, category: "Plain Form", pattern: "〜かもしれません", meaning: "হতে পারে", structure: "Plain Form + かもしれません", example: "あしたは あめかもしれません。", reading: "আশিতা ওয়া আমে কামো শিরেমাসেন।", translation: "আগামীকাল বৃষ্টি হতে পারে।" },
+        { id: 32, category: "Plain Form", pattern: "〜ので", meaning: "যেহেতু / কারণে", structure: "Plain Form + ので (な-Adj/Noun + なので)", example: "びょうきなので、しごとをやすみます。", reading: "বিয়োকি নানো দে, শিগোতো ও ইয়াসুমিমাসু।", translation: "অসুস্থ বলে কাজ থেকে ছুটি নেব।" },
+        { id: 33, category: "Plain Form", pattern: "〜のに", meaning: "যদিও / তা সত্ত্বেও", structure: "Plain Form + のに (な-Adj/Noun + なのに)", example: "べんきょうしたのに、わかりません。", reading: "বেনকিয়ো শিতা নোনি, ওয়াকারিমাসেন।", translation: "পড়াশোনা করা সত্ত্বেও বুঝতে পারছি না।" },
+        { id: 34, category: "Plain Form", pattern: "〜んです", meaning: "ব্যাখ্যা দেওয়া", structure: "Plain Form + んです (な-Adj/Noun + なんです)", example: "でんしゃがおくれたんです。", reading: "দেনশা গা ওকুরেতা ন দেশু।", translation: "ট্রেন দেরি করেছিল, তাই।" },
+        { id: 35, category: "Plain Form", pattern: "〜はずです", meaning: "হওয়ার কথা", structure: "Plain Form + はずです (な-Adj + な / Noun + の)", example: "かれはもうついたはずです。", reading: "কারে ওয়া মোও ৎসুইতা হাযু দেশু।", translation: "তার এতক্ষণে পৌঁছানোর কথা।" },
+        { id: 36, category: "Adjective", pattern: "〜すぎます", meaning: "অতিরিক্ত", structure: "Verb ますবাদ / Adj stem + すぎます", example: "たべすぎました。", reading: "তাবেসুগিমাশিতা।", translation: "অতিরিক্ত খেয়েছি।" },
+        { id: 37, category: "Adjective", pattern: "〜やすいです", meaning: "করা সহজ", structure: "Verb ます Form (ます বাদ) + やすいです", example: "このほんはよみやすいです。", reading: "কোনো হোন ওয়া ইয়োমিয়াসুই দেশু।", translation: "এই বইটি পড়া সহজ।" },
+        { id: 38, category: "Adjective", pattern: "〜にくいです", meaning: "করা কঠিন", structure: "Verb ます Form (ます বাদ) + にくいです", example: "このかんじは おぼえにくいです。", reading: "কোনো কানজি ওয়া ওবোয়েনিকুই দেশু।", translation: "এই কানজি মনে রাখা কঠিন।" },
+        { id: 39, category: "Adjective", pattern: "〜そうです (দেখে মনে হয়)", meaning: "দেখে মনে হয়", structure: "Verb ますবাদ / Adj stem + そうです (いい→よさそう)", example: "おいしそうです。", reading: "ওইশিসোও দেশু।", translation: "দেখতে সুস্বাদু মনে হচ্ছে।" },
+        { id: 40, category: "Adjective", pattern: "〜ても", meaning: "করলেও", structure: "Verb て / い-Adj くても / な-Adj・Noun でも", example: "たかくても、かいます。", reading: "তাকাকুতে মো, কাইমাসু।", translation: "দামি হলেও কিনব।" },
+        { id: 41, category: "Adjective", pattern: "〜ほうがいい", meaning: "তুলনামূলকভাবে ভালো", structure: "Verb た / ない Form + ほうがいいです", example: "むりをしないほうがいいです。", reading: "মুরি ও শিনাই হোও গা ঈ দেশু।", translation: "অতিরিক্ত চাপ না নেওয়াই ভালো।" },
+        { id: 42, category: "て / ます Stem", pattern: "〜ながら", meaning: "করতে করতে", structure: "Verb ます Form (ます বাদ) + ながら", example: "おんがくをききながらべんきょうします。", reading: "ওঙ্গাকু ও কিকিনাগারা বেনকিয়ো শিমাসু।", translation: "গান শুনতে শুনতে পড়াশোনা করি।" },
+        { id: 43, category: "て Form", pattern: "〜てみます", meaning: "করে দেখা", structure: "Verb て Form + みます", example: "このりょうりをたべてみます。", reading: "কোনো রিওরি ও তাবেতে মিমাসু।", translation: "এই খাবারটি খেয়ে দেখব।" },
+        { id: 44, category: "て Form", pattern: "〜ておきます", meaning: "আগে থেকে করে রাখা", structure: "Verb て Form + おきます", example: "あしたのために、べんきょうしておきます。", reading: "আশিতানো তামে নি, বেনকিয়ো শিতে ওকিমাসু।", translation: "আগামীকালের জন্য আগে থেকে পড়াশোনা করে রাখব।" },
+        { id: 45, category: "て Form", pattern: "〜てしまいます", meaning: "করে ফেলা", structure: "Verb て Form + しまいます", example: "さいふをわすれてしまいました。", reading: "সাইফু ও ওয়াসুরেতে শিমাইমাশিতা।", translation: "মানিব্যাগটি ভুলে ফেলে এসেছি।" },
+        { id: 46, category: "Dictionary Form", pattern: "〜ように / 〜ために", meaning: "যাতে / করার জন্য", structure: "ように (Potential/ない) / ために (Dict/Noun+の)", example: "にほんではたらくために、にほんごをべんきょうしています。", reading: "নিহোন দে হাতারাকু তামে নি, নিহোঙ্গো ও বেনকিয়ো শিতে ইমাসু।", translation: "জাপানে কাজ করার জন্য জাপানি পড়ছি।" },
+        { id: 47, category: "Dictionary Form", pattern: "〜ことにします / 〜ことになります", meaning: "সিদ্ধান্ত নেওয়া / হওয়া", structure: "Verb Dictionary Form + ことにします / なります", example: "らいげつ、にほんへいくことになりました。", reading: "রাইগেৎসু, নিহোন এ ইকু কোতো নি নারিমাশিতা।", translation: "আগামী মাসে জাপানে যাওয়ার সিদ্ধান্ত হয়েছে।" },
+        { id: 48, category: "Dictionary Form", pattern: "〜ようになる / 〜と / 〜なら", meaning: "সক্ষম হওয়া / করলে / যদি", structure: "ようになる / と (Dict) / なら (Plain)", example: "このボタンをおすと、ドアがあきます。", reading: "কোনো বোতান ও ওসু তো, দোয়া গা আকিমাসু।", translation: "এই বোতাম চাপলে দরজা খুলে যায়।" },
+        { id: 49, category: "Plain Form", pattern: "〜そうです (শুনেছি)", meaning: "শুনেছি", structure: "Plain Form + そうです", example: "あしたは あめがふるそうです。", reading: "আশিতা ওয়া আমে গা ফুরু সোও দেশু।", translation: "শুনেছি আগামীকাল বৃষ্টি হবে।" },
+        { id: 50, category: "Giving & Receiving", pattern: "〜てあげます / くれます / もらいます / いただけませんか", meaning: "সাহায্য দেওয়া/পাওয়া ও বিনীত অনুরোধ", structure: "Verb て Form + あげます / くれます / もらいます / いただけませんか", example: "もういちどせつめいしていただけませんか。", reading: "মোও ইচি দো সেৎসুমেই শিতে ইতাদাকেমাসেন কা।", translation: "দয়া করে আরেকবার বুঝিয়ে বলবেন?" }
+      ];
+
+      const VERB_TABLES = [
+        {
+          title: "1. Dictionary Form (辞書形)",
+          headers: ["ます Form", "Dictionary Form", "বাংলা অর্থ"],
+          rows: [
+            ["たべます", "たべる", "খাওয়া"],
+            ["のみます", "のむ", "পান করা"],
+            ["いきます", "いく", "যাওয়া"],
+            ["みます", "みる", "দেখা"],
+            ["します", "する", "করা"],
+            ["きます", "くる", "আসা"]
+          ]
+        },
+        {
+          title: "2. ます Form (ます形)",
+          headers: ["Dictionary Form", "ます Form", "বাংলা অর্থ"],
+          rows: [
+            ["たべる", "たべます", "খাই"],
+            ["のむ", "のみます", "পান করি"],
+            ["いく", "いきます", "যাই"],
+            ["はなす", "はなします", "কথা বলি"],
+            ["する", "します", "করি"]
+          ]
+        },
+        {
+          title: "3. て Form (て形)",
+          headers: ["গ্রুপ / নিয়ম", "পরিবর্তন", "উদাহরণ"],
+          rows: [
+            ["Group 1 (う・つ・る)", "って", "かう → かって (ব্যতিক্রম: いく → いって)"],
+            ["Group 1 (む・ぶ・ぬ)", "んで", "のむ → のんで"],
+            ["Group 1 (く / ぐ)", "いて / いで", "かく → かいて / およぐ → およいで"],
+            ["Group 1 (す)", "して", "はなす → はなして"],
+            ["Group 2", "る বাদ + て", "たべる → たべて, みる → みて"],
+            ["Group 3", "する→して, くる→きて", "べんきょうする → べんきょうして"]
+          ]
+        },
+        {
+          title: "4. た Form (た形)",
+          headers: ["গ্রুপ / নিয়ম", "পরিবর্তন", "উদাহরণ"],
+          rows: [
+            ["Group 1 (う・つ・る)", "った", "かう → かった (いく → いった)"],
+            ["Group 1 (む・ぶ・ぬ)", "んだ", "のむ → のんだ"],
+            ["Group 1 (く / ぐ)", "いた / いだ", "かく → かいた / およぐ → およいだ"],
+            ["Group 1 (す)", "した", "はなす → はなした"],
+            ["Group 2 & 3", "る বাদ + た / した / きた", "たべる → たべた, くる → きた"]
+          ]
+        },
+        {
+          title: "5. ない Form (ない形)",
+          headers: ["Dictionary Form", "ない Form", "নিয়ম"],
+          rows: [
+            ["かく / のむ", "かかない / のまない", "Group 1: あ-লাইন + ない"],
+            ["はなす / まつ", "はなさない / またない", "Group 1: あ-লাইন + ない"],
+            ["かう", "かわない", "う → わない"],
+            ["たべる / みる", "たべない / みない", "Group 2: る বাদ + ない"],
+            ["する / くる", "しない / こない", "Group 3: ব্যতিক্রম"]
+          ]
+        },
+        {
+          title: "6. Plain Form (普通形)",
+          headers: ["প্রকার", "বর্তমান হ্যাঁ", "বর্তমান না", "অতীত হ্যাঁ", "অতীত না"],
+          rows: [
+            ["Verb", "たべる", "たべない", "たべた", "たべなかった"],
+            ["い-Adjective", "あつい", "あつくない", "あつかった", "あつくなかった"],
+            ["な-Adjective", "しずかだ", "しずかではない", "しずかだった", "しずかではなかった"],
+            ["Noun", "がくせいだ", "がくせいではない", "がくせいだった", "がくせいではなかった"]
+          ]
+        }
+      ];
+
+      const KEY_DONE = "jft_indigo_done_v1";
+      const KEY_STATS = "jft_indigo_stats_v1";
+      const KEY_THEME = "jft_indigo_theme_v1";
+      const DAILY_GOAL = 10;
+
+      let doneSet = new Set(JSON.parse(localStorage.getItem(KEY_DONE) || "[]"));
+      let stats = JSON.parse(localStorage.getItem(KEY_STATS) || '{"bestQuiz":null,"lastId":1,"dailyDate":"","dailyCount":0}');
+      let activeCat = "All";
+      let masteryFilter = "all";
+      let searchText = "";
+      let showReading = true;
+      let showMeaning = true;
+      let modalId = null;
+
+      let fcDeck = [...GRAMMAR_DATA];
+      let fcIdx = 0;
+      let fcFlipped = false;
+
+      let qList = [];
+      let missedList = [];
+      let qIdx = 0;
+      let qScore = 0;
+      let qAnswered = false;
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 1800);
+      }
+
+      function todayStr() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function saveAll() {
+        localStorage.setItem(KEY_DONE, JSON.stringify([...doneSet]));
+        localStorage.setItem(KEY_STATS, JSON.stringify(stats));
+        updateProgressUI();
+      }
+
+      function bumpDaily() {
+        const t = todayStr();
+        if (stats.dailyDate !== t) {
+          stats.dailyDate = t;
+          stats.dailyCount = 0;
+        }
+        stats.dailyCount = Math.min(DAILY_GOAL, stats.dailyCount + 1);
+      }
+
+      function speakJP(text) {
+        try {
+          if (!("speechSynthesis" in window)) return toast("অডিও সমর্থিত নয়");
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "ja-JP";
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (_) {
+          toast("অডিও চালু করা যায়নি");
+        }
+      }
+
+      function copyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          toast("কপি হয়েছে!");
+        } catch (_) {
+          toast("কপি করা যায়নি");
+        }
+      }
+
+      function updateProgressUI() {
+        const total = GRAMMAR_DATA.length;
+        const count = doneSet.size;
+        const pct = Math.round((count / total) * 100);
+        const circ = 2 * Math.PI * 14;
+        document.getElementById("ring-circle").style.strokeDashoffset = circ - (pct / 100) * circ;
+        document.getElementById("ring-text").textContent = `${count}/${total}`;
+        document.getElementById("mastered-count").textContent = `${count}টি`;
+
+        const todayCount = stats.dailyDate === todayStr() ? stats.dailyCount : 0;
+        document.getElementById("goal-label").textContent = `আজকের লক্ষ্য: ${todayCount} / ${DAILY_GOAL}টি`;
+        document.getElementById("goal-bar").style.width = `${Math.min(100, (todayCount / DAILY_GOAL) * 100)}%`;
+        document.getElementById("best-quiz-label").textContent = stats.bestQuiz !== null ? `সেরা কুইজ: ${stats.bestQuiz}/10` : "সেরা কুইজ: —";
+        document.getElementById("resume-btn").textContent = `পড়া চালিয়ে যান (#${stats.lastId || 1}) →`;
+      }
+
+      function renderCategories() {
+        const cats = ["All", ...new Set(GRAMMAR_DATA.map(g => g.category))];
+        const wrap = document.getElementById("category-chips");
+        wrap.innerHTML = cats.map(c =>
+          `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${c}">${c === "All" ? "সব ক্যাটাগরি" : c}</button>`
+        ).join("");
+        wrap.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          activeCat = b.dataset.cat;
+          renderCategories();
+          renderGrammar();
+        }));
+      }
+
+      function renderGrammar() {
+        const q = searchText.trim().toLowerCase();
+        const list = GRAMMAR_DATA.filter(g => {
+          if (activeCat !== "All" && g.category !== activeCat) return false;
+          const isDone = doneSet.has(g.id);
+          if (masteryFilter === "mastered" && !isDone) return false;
+          if (masteryFilter === "unstudied" && isDone) return false;
+          if (!q) return true;
+          return [g.id, g.pattern, g.meaning, g.structure, g.example, g.reading, g.translation]
+            .some(v => String(v).toLowerCase().includes(q));
+        });
+
+        const grid = document.getElementById("grammar-grid");
+        if (!list.length) {
+          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">কোনো গ্রামার পাওয়া যায়নি।</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(g => {
+          const isDone = doneSet.has(g.id);
+          return `
+            <article class="g-card ${isDone ? "mastered" : ""}" data-id="${g.id}">
+              <div>
+                <div class="g-top">
+                  <span class="g-num">#${g.id} • ${g.category}</span>
+                  <label onclick="event.stopPropagation()" style="font-size:0.78rem;font-weight:700;cursor:pointer;">
+                    <input type="checkbox" data-done="${g.id}" ${isDone ? "checked" : ""} /> আয়ত্ত
+                  </label>
+                </div>
+                <h3 class="g-pattern jp">${g.pattern}</h3>
+                <div class="g-meaning ${showMeaning ? "" : "blur-hide"}">${g.meaning}</div>
+                <div class="g-struct"><strong>গঠন:</strong> ${g.structure}</div>
+                <p class="g-example jp">${g.example}</p>
+                <p class="g-reading ${showReading ? "" : "hidden"}">${g.reading}</p>
+                <p class="g-trans ${showMeaning ? "" : "blur-hide"}">${g.translation}</p>
+              </div>
+              <div class="g-footer" onclick="event.stopPropagation()">
+                <button class="mini-btn speak-btn" data-jp="${encodeURIComponent(g.example)}">🔊 শুনুন</button>
+                <button class="mini-btn copy-btn" data-copy="${encodeURIComponent(`${g.pattern} (${g.meaning})\n${g.structure}\n${g.example}\n${g.translation}`)}">কপি</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".g-card").forEach(card => card.addEventListener("click", () => openModal(Number(card.dataset.id))));
+        grid.querySelectorAll("input[data-done]").forEach(cb => cb.addEventListener("change", () => {
+          const id = Number(cb.dataset.done);
+          if (cb.checked) { doneSet.add(id); bumpDaily(); } else { doneSet.delete(id); }
+          stats.lastId = id;
+          saveAll();
+          renderGrammar();
+        }));
+        grid.querySelectorAll(".speak-btn").forEach(b => b.addEventListener("click", () => speakJP(decodeURIComponent(b.dataset.jp))));
+        grid.querySelectorAll(".copy-btn").forEach(b => b.addEventListener("click", () => copyText(decodeURIComponent(b.dataset.copy))));
+      }
+
+      function renderVerbs() {
+        document.getElementById("verb-tables-container").innerHTML = VERB_TABLES.map(t => `
+          <div class="panel table-wrap">
+            <h3 style="margin:0 0 10px;color:var(--accent-gold);">${t.title}</h3>
+            <table>
+              <thead><tr>${t.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+              <tbody>${t.rows.map(r => `<tr>${r.map(c => `<td class="jp">${c}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>
+          </div>
+        `).join("");
+      }
+
+      function setupFlashcards() {
+        const cats = ["All", ...new Set(GRAMMAR_DATA.map(g => g.category))];
+        const sel = document.getElementById("fc-cat-select");
+        sel.innerHTML = cats.map(c => `<option value="${c}">${c === "All" ? "সব ক্যাটাগরি" : c}</option>`).join("");
+        sel.addEventListener("change", () => {
+          fcDeck = sel.value === "All" ? [...GRAMMAR_DATA] : GRAMMAR_DATA.filter(g => g.category === sel.value);
+          fcIdx = 0;
+          fcFlipped = false;
+          renderFlashcard();
+        });
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        const item = fcDeck[fcIdx] || GRAMMAR_DATA[0];
+        document.getElementById("fc-counter").textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+        document.getElementById("fc-side-label").textContent = fcFlipped ? "পেছনে (Back)" : "সামনে (Front)";
+        document.getElementById("fc-body").innerHTML = fcFlipped
+          ? `<div style="font-size:1.6rem;font-weight:800;color:var(--accent-sakura);margin-bottom:10px;">${item.meaning}</div>
+             <p class="jp" style="font-size:1.25rem;font-weight:700;margin:0 0 4px;">${item.example}</p>
+             <p style="color:var(--accent-gold);margin:0 0 6px;">${item.reading}</p>
+             <p style="color:var(--text-secondary);margin:0;">${item.translation}</p>`
+          : `<div class="jp" style="font-size:2.3rem;font-weight:800;color:var(--accent-gold);margin-bottom:10px;">${item.pattern}</div>
+             <div class="g-struct" style="display:inline-block;">${item.structure}</div>`;
+      }
+
+      function buildQuiz(customPool = null) {
+        const source = customPool && customPool.length ? [...customPool] : [...GRAMMAR_DATA].sort(() => Math.random() - 0.5).slice(0, 10);
+        qList = source;
+        missedList = [];
+        qIdx = 0;
+        qScore = 0;
+        qAnswered = false;
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        const box = document.getElementById("quiz-body");
+        if (qIdx >= qList.length) {
+          if (stats.bestQuiz === null || qScore > stats.bestQuiz) {
+            stats.bestQuiz = qScore;
+            saveAll();
+          }
+          box.innerHTML = `
+            <div style="text-align:center;padding:24px;">
+              <div style="font-size:2.5rem;">🎌</div>
+              <h3>কুইজ সম্পন্ন!</h3>
+              <p style="font-size:1.15rem;">স্কোর: <strong style="color:var(--accent-emerald);">${qScore} / ${qList.length}</strong></p>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                ${missedList.length ? `<button id="retry-missed" class="icon-btn" style="border-color:var(--accent-sakura);color:var(--accent-sakura);">ভুলগুলো আবার করুন (${missedList.length})</button>` : ""}
+                <button id="new-quiz-btn" class="btn-gold">নতুন কুইজ</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("new-quiz-btn").addEventListener("click", () => buildQuiz());
+          const rm = document.getElementById("retry-missed");
+          if (rm) rm.addEventListener("click", () => buildQuiz(missedList));
+          return;
+        }
+
+        const item = qList[qIdx];
+        const mode = document.getElementById("quiz-mode").value;
+        const distractors = GRAMMAR_DATA.filter(g => g.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        const options = [item, ...distractors].sort(() => Math.random() - 0.5);
+
+        const promptText = mode === "pattern" ? item.pattern : mode === "structure" ? item.structure : item.meaning;
+        const getOptText = o => mode === "pattern" ? o.meaning : mode === "structure" ? o.pattern : o.pattern;
+
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-muted);margin-bottom:8px;">
+            <span>প্রশ্ন ${qIdx + 1} / ${qList.length}</span>
+            <span>স্কোর: ${qScore}</span>
+          </div>
+          <h3 class="jp" style="font-size:1.45rem;margin:0 0 14px;">${promptText}</h3>
+          <div>
+            ${options.map(o => `<button class="opt-btn jp" data-id="${o.id}">${getOptText(o)}</button>`).join("")}
+          </div>
+          <div id="quiz-feedback" style="margin-top:10px;font-size:0.9rem;"></div>
+        `;
+
+        box.querySelectorAll(".opt-btn").forEach(btn => btn.addEventListener("click", () => {
+          if (qAnswered) return;
+          qAnswered = true;
+          const chosen = Number(btn.dataset.id);
+          const ok = chosen === item.id;
+          if (ok) {
+            qScore++;
+            btn.classList.add("correct");
+            document.getElementById("quiz-feedback").innerHTML = `<span style="color:var(--accent-emerald);font-weight:700;">✓ সঠিক!</span> ${item.example} — ${item.translation}`;
+          } else {
+            missedList.push(item);
+            btn.classList.add("wrong");
+            box.querySelector(`.opt-btn[data-id="${item.id}"]`).classList.add("correct");
+            document.getElementById("quiz-feedback").innerHTML = `<span style="color:var(--accent-sakura);font-weight:700;">✕ ভুল!</span> সঠিক উত্তর: <strong>${item.pattern}</strong> (${item.meaning})`;
+          }
+          const nextBtn = document.createElement("button");
+          nextBtn.className = "btn-gold";
+          nextBtn.style.marginTop = "12px";
+          nextBtn.textContent = qIdx + 1 === qList.length ? "ফলাফল দেখুন" : "পরের প্রশ্ন →";
+          nextBtn.addEventListener("click", () => { qIdx++; qAnswered = false; renderQuizQuestion(); });
+          document.getElementById("quiz-feedback").appendChild(nextBtn);
+        }));
+      }
+
+      function openModal(id) {
+        const item = GRAMMAR_DATA.find(g => g.id === id) || GRAMMAR_DATA[0];
+        modalId = item.id;
+        stats.lastId = item.id;
+        saveAll();
+        document.getElementById("m-badge").textContent = `#${item.id} • ${item.category}`;
+        document.getElementById("m-pattern").textContent = item.pattern;
+        document.getElementById("m-meaning").textContent = item.meaning;
+        document.getElementById("m-struct").textContent = item.structure;
+        document.getElementById("m-example").textContent = item.example;
+        document.getElementById("m-reading").textContent = item.reading;
+        document.getElementById("m-trans").textContent = item.translation;
+        document.getElementById("m-master").textContent = doneSet.has(item.id) ? "✓ আয়ত্ত করা হয়েছে" : "✓ আয়ত্ত হিসেবে চিহ্নিত করুন";
+        document.getElementById("detail-modal").classList.add("open");
+      }
+
+      function closeModal() {
+        modalId = null;
+        document.getElementById("detail-modal").classList.remove("open");
+      }
+
+      function switchTab(tab) {
+        ["study", "verbs", "flashcards", "quiz"].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      }
+
+      function applyTheme(isLight) {
+        document.documentElement.classList.toggle("light", isLight);
+        document.documentElement.classList.toggle("dark", !isLight);
+        document.getElementById("theme-btn").textContent = isLight ? "🌙 Dark" : "☀️ Light";
+        localStorage.setItem(KEY_THEME, isLight ? "light" : "dark");
+      }
+
+      // Events
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.getElementById("theme-btn").addEventListener("click", () => applyTheme(!document.documentElement.classList.contains("light")));
+      document.getElementById("resume-btn").addEventListener("click", () => { switchTab("study"); openModal(stats.lastId || 1); });
+      document.getElementById("go-quiz-btn").addEventListener("click", () => switchTab("quiz"));
+      document.getElementById("search-input").addEventListener("input", e => { searchText = e.target.value; renderGrammar(); });
+      document.getElementById("toggle-reading").addEventListener("change", e => { showReading = e.target.checked; renderGrammar(); });
+      document.getElementById("toggle-meaning").addEventListener("change", e => { showMeaning = e.target.checked; renderGrammar(); });
+
+      document.querySelectorAll(".mastery-chip").forEach(c => c.addEventListener("click", () => {
+        masteryFilter = c.dataset.mastery;
+        document.querySelectorAll(".mastery-chip").forEach(x => x.classList.toggle("active", x === c));
+        renderGrammar();
+      }));
+
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        doneSet.clear();
+        stats.lastId = 1;
+        saveAll();
+        renderGrammar();
+        toast("অগ্রগতি রিসেট হয়েছে");
+      });
+
+      document.getElementById("fc-card").addEventListener("click", () => { fcFlipped = !fcFlipped; renderFlashcard(); });
+      document.getElementById("fc-prev").addEventListener("click", () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; renderFlashcard(); });
+      document.getElementById("fc-next").addEventListener("click", () => { fcIdx = (fcIdx + 1) % fcDeck.length; fcFlipped = false; renderFlashcard(); });
+      document.getElementById("fc-shuffle-btn").addEventListener("click", () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; fcFlipped = false; renderFlashcard(); toast("এলোমেলো করা হয়েছে"); });
+      document.getElementById("fc-know").addEventListener("click", () => { doneSet.add(fcDeck[fcIdx].id); bumpDaily(); saveAll(); renderGrammar(); fcIdx = (fcIdx + 1) % fcDeck.length; fcFlipped = false; renderFlashcard(); });
+      document.getElementById("fc-review").addEventListener("click", () => { doneSet.delete(fcDeck[fcIdx].id); saveAll(); renderGrammar(); fcIdx = (fcIdx + 1) % fcDeck.length; fcFlipped = false; renderFlashcard(); });
+
+      document.getElementById("quiz-restart").addEventListener("click", () => buildQuiz());
+      document.getElementById("quiz-mode").addEventListener("change", () => buildQuiz());
+
+      document.getElementById("m-close").addEventListener("click", closeModal);
+      document.getElementById("detail-modal").addEventListener("click", e => { if (e.target.id === "detail-modal") closeModal(); });
+      document.getElementById("m-speak").addEventListener("click", () => { const it = GRAMMAR_DATA.find(g => g.id === modalId); if (it) speakJP(it.example); });
+      document.getElementById("m-copy").addEventListener("click", () => { const it = GRAMMAR_DATA.find(g => g.id === modalId); if (it) copyText(`${it.pattern} (${it.meaning})\n${it.structure}\n${it.example}\n${it.translation}`); });
+      document.getElementById("m-prev").addEventListener("click", () => { if (modalId) openModal(modalId === 1 ? GRAMMAR_DATA.length : modalId - 1); });
+      document.getElementById("m-next").addEventListener("click", () => { if (modalId) openModal(modalId === GRAMMAR_DATA.length ? 1 : modalId + 1); });
+      document.getElementById("m-master").addEventListener("click", () => {
+        if (!modalId) return;
+        if (doneSet.has(modalId)) doneSet.delete(modalId); else { doneSet.add(modalId); bumpDaily(); }
+        saveAll();
+        renderGrammar();
+        openModal(modalId);
+      });
+
+      window.addEventListener("keydown", e => {
+        if (modalId && e.key === "Escape") return closeModal();
+        if (!document.getElementById("tab-flashcards").classList.contains("hidden") && e.code === "Space") {
+          e.preventDefault();
+          fcFlipped = !fcFlipped;
+          renderFlashcard();
+        }
+      });
+
+      // Init
+      const FALLBACK_LOGO_SVG = "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#f9a8d4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="url(#sky)" stroke="url(#ring)" stroke-width="7"/>
+          <polygon points="16,84 60,42 104,84" fill="#1d4ed8"/>
+          <polygon points="48,53 60,42 72,53 65,57 60,53 55,57" fill="#ffffff"/>
+          <rect x="76" y="54" width="22" height="4" rx="2" fill="#ef4444"/>
+          <rect x="81" y="58" width="4" height="22" fill="#ef4444"/>
+          <rect x="89" y="58" width="4" height="22" fill="#ef4444"/>
+          <circle cx="60" cy="30" r="14" fill="#f472b6"/>
+          <circle cx="60" cy="30" r="5" fill="#facc15"/>
+          <rect x="18" y="68" width="84" height="24" rx="12" fill="#0f172a"/>
+          <text x="60" y="84" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="800">ManabiOrbit</text>
+        </svg>`
+      );
+
+      document.querySelectorAll("img.js-logo-img").forEach((img) => {
+        img.addEventListener("error", () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = "1";
+          img.src = FALLBACK_LOGO_SVG;
+        });
+      });
+
+      const fav = document.getElementById("favicon-link");
+      if (fav) {
+        const probe = new Image();
+        probe.onerror = () => { fav.href = FALLBACK_LOGO_SVG; };
+        probe.src = "1000008710.png";
+      }
+
+      const savedTheme = localStorage.getItem(KEY_THEME);
+      applyTheme(savedTheme === "light");
+      updateProgressUI();
+      renderCategories();
+      renderGrammar();
+      renderVerbs();
+      setupFlashcards();
+      buildQuiz();
+    })();
+  </script>
+</body>
+</html>
